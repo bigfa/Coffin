@@ -1,25 +1,42 @@
 :root {
-    --coffin-main-color: #88b04b;
-    --coffin-hover-color: #43883d;
-    --coffin-text-color: rgba(0, 0, 0, 0.84);
-    --coffin-text-light: rgba(0, 0, 0, 0.68);
-    --coffin-text-gray: rgba(0, 0, 0, 0.6);
-    --coffin-text-gray-lightest: rgba(0, 0, 0, 0.5);
+    --coffin-main-color: #7ea844;
+    --coffin-hover-color: #4a8a3e;
+    --coffin-accent-soft: rgba(126, 168, 68, 0.12);
+    --coffin-accent-ring: rgba(126, 168, 68, 0.32);
 
-    --coffin-background-white: rgba(255, 255, 255, 1);
-    --coffin-background-gray: #f0f0f0;
-    --coffin-background-gray-light: #f9f9f9;
-    --coffin-background-opacity: 0.9;
+    --coffin-text-color: rgba(17, 24, 39, 0.9);
+    --coffin-text-light: rgba(17, 24, 39, 0.72);
+    --coffin-text-gray: rgba(17, 24, 39, 0.58);
+    --coffin-text-gray-lightest: rgba(17, 24, 39, 0.44);
+
+    --coffin-background-white: #ffffff;
+    --coffin-background-surface: #ffffff;
+    --coffin-surface-subtle: #fbfbfc;
+    --coffin-background-gray: #f4f5f7;
+    --coffin-background-gray-light: #f9f9fa;
+    --coffin-background-opacity: 0.82;
     --coffin-background-white-opacity: rgba(255, 255, 255, var(--coffin-background-opacity));
+    --coffin-drawer-bg: rgba(255, 255, 255, 0.92);
+    --coffin-scrim-bg: rgba(15, 23, 42, 0.36);
 
-    --coffin-border-color: rgba(0, 0, 0, 0.1);
-    --coffin-border-color-light: rgba(0, 0, 0, 0.05);
+    --coffin-border-color: rgba(15, 23, 42, 0.1);
+    --coffin-border-color-light: rgba(15, 23, 42, 0.06);
+
+    --coffin-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.025);
+    --coffin-box-shadow-hover: 0 6px 18px -6px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
+    --coffin-shadow-floating: 0 6px 20px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+
+    --coffin-radius-sm: 8px;
+    --coffin-radius-md: 12px;
+    --coffin-radius-lg: 16px;
+    --coffin-ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
 
     --coffin-text-size-small: 14px;
     --coffin-text-size-normal: 16px;
     --coffin-text-size-smallest: 12px;
 
     --coffin-content-width: 836px;
+    --coffin-header-height: 68px;
 
     --db-main-color: var(--coffin-main-color);
     --db-hover-color: var(--coffin-hover-color);
@@ -30,66 +47,37 @@
 
     .db--genreItem {
         &:hover {
-            color: var(--coffin-backgroud-white);
+            color: var(--coffin-background-white);
         }
     }
 }
 
-@media (prefers-color-scheme: dark) {
-    .auto {
-        --coffin-text-color: #a1a1aa;
-        --coffin-text-light: rgba(161, 161, 170, 1);
-        --coffin-text-gray: rgba(113, 113, 122, 1);
-        --coffin-text-gray-lightest: rgba(113, 113, 122, 0.95);
+@mixin dark-tokens {
+    --coffin-main-color: #93be54;
+    --coffin-hover-color: #a9d16d;
+    --coffin-accent-soft: rgba(147, 190, 84, 0.16);
+    --coffin-accent-ring: rgba(147, 190, 84, 0.36);
 
-        --coffin-background-white: #1e1e1e;
-        --coffin-background-gray: #000;
-        --coffin-background-gray-light: #121212;
-        --coffin-background-white-opacity: rgba(30, 30, 30, var(--coffin-background-opacity));
+    --coffin-text-color: rgba(244, 244, 245, 0.92);
+    --coffin-text-light: rgba(212, 212, 216, 0.82);
+    --coffin-text-gray: rgba(161, 161, 170, 0.85);
+    --coffin-text-gray-lightest: rgba(138, 138, 148, 0.82);
 
-        --coffin-border-color: rgba(63, 63, 70, 0.6);
-        --coffin-border-color-light: rgba(63, 63, 70, 0.4);
+    --coffin-background-white: #17181b;
+    --coffin-background-surface: #1e2024;
+    --coffin-surface-subtle: rgba(255, 255, 255, 0.03);
+    --coffin-background-gray: #24262b;
+    --coffin-background-gray-light: #101113;
+    --coffin-background-white-opacity: rgba(23, 24, 27, 0.82);
+    --coffin-drawer-bg: rgba(23, 24, 27, 0.94);
+    --coffin-scrim-bg: rgba(0, 0, 0, 0.56);
 
-        --db-main-color: var(--coffin-main-color);
-        --db-hover-color: var(--coffin-hover-color);
-        --db--text-color: var(--coffin-text-color);
-        --db--text-color-light: var(--coffin-text-light);
-        --db--background-gray: var(--coffin-background-gray);
-        --db-border-color: var(--coffin-border-color);
+    --coffin-border-color: rgba(255, 255, 255, 0.11);
+    --coffin-border-color-light: rgba(255, 255, 255, 0.06);
 
-        .db--genreItem {
-            &:hover {
-                color: var(--coffin-backgroud-white);
-            }
-        }
-
-        .doulist-item {
-            border-color: var(--db-border-color);
-        }
-
-        .comment-form {
-            input,
-            textarea {
-                background-color: rgba(63, 63, 70, 0.15);
-                border-color: rgba(63, 63, 70, 1);
-            }
-        }
-    }
-}
-
-.dark {
-    --coffin-text-color: #a1a1aa;
-    --coffin-text-light: rgba(161, 161, 170, 1);
-    --coffin-text-gray: rgba(113, 113, 122, 1);
-    --coffin-text-gray-lightest: rgba(113, 113, 122, 0.95);
-
-    --coffin-background-white: #1e1e1e;
-    --coffin-background-gray: #000;
-    --coffin-background-gray-light: #121212;
-    --coffin-background-white-opacity: rgba(30, 30, 30, var(--coffin-background-opacity));
-
-    --coffin-border-color: rgba(63, 63, 70, 0.6);
-    --coffin-border-color-light: rgba(63, 63, 70, 0.4);
+    --coffin-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.12);
+    --coffin-box-shadow-hover: 0 8px 20px -6px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.16);
+    --coffin-shadow-floating: 0 8px 22px rgba(0, 0, 0, 0.32), 0 1px 4px rgba(0, 0, 0, 0.18);
 
     --db-main-color: var(--coffin-main-color);
     --db-hover-color: var(--coffin-hover-color);
@@ -100,7 +88,7 @@
 
     .db--genreItem {
         &:hover {
-            color: var(--coffin-backgroud-white);
+            color: var(--coffin-background-white);
         }
     }
 
@@ -109,11 +97,38 @@
     }
 
     .comment-form {
-        input,
+        input[type='email'],
+        input[type='text'],
+        input[type='url'],
         textarea {
-            background-color: rgba(63, 63, 70, 0.15);
-            border-color: rgba(63, 63, 70, 1);
+            background-color: var(--coffin-background-surface);
+            border-color: var(--coffin-border-color);
+            color: var(--coffin-text-color);
         }
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .auto {
+        @include dark-tokens;
+    }
+}
+
+.dark {
+    @include dark-tokens;
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --coffin-border-color: rgba(15, 23, 42, 0.26);
+        --coffin-border-color-light: rgba(15, 23, 42, 0.18);
+        --coffin-text-gray: rgba(17, 24, 39, 0.76);
+        --coffin-text-gray-lightest: rgba(17, 24, 39, 0.68);
+    }
+
+    .dark {
+        --coffin-border-color: rgba(255, 255, 255, 0.28);
+        --coffin-border-color-light: rgba(255, 255, 255, 0.2);
     }
 }
 
@@ -139,7 +154,7 @@
     font-family: 'Open Sans';
     src: url('../fonts/OpenSans-Light.woff2') format('woff2'),
         url('../fonts/OpenSans-Light.woff') format('woff');
-    font-weight: 200;
+    font-weight: 300;
     font-style: normal;
     font-display: swap;
 }

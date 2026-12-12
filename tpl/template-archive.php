@@ -3,67 +3,63 @@
 Template Name: Archive
 Template Post Type: page
 */
+get_header();
 ?>
-<?php get_header(); ?>
-<div class="layoutSingleColumn layoutSingleColumn--wide">
+<main class="layoutSingleColumn layoutSingleColumn--wide min-height-100">
     <div class="cArticle">
-        <header class="cArticle--header">
-            <h2 class="cArticle--title"><?php the_title(); ?></h2>
-        </header>
+        <?php while (have_posts()) : the_post(); ?>
+            <header class="cArticle--header">
+                <h1 class="cArticle--title"><?php the_title(); ?></h1>
+            </header>
+        <?php endwhile; ?>
         <div class="list-archive-wrapper">
             <?php
-            $args = array(
-                'posts_per_page' => -1,
-                'post_type' => array('post'),
-                'ignore_sticky_posts' => 1,
-            );
-            $the_query = new WP_Query($args);
-            $posts = [];
+            $archive_query = new WP_Query([
+                'posts_per_page'         => -1,
+                'post_type'              => ['post'],
+                'post_status'            => 'publish',
+                'ignore_sticky_posts'    => 1,
+                'no_found_rows'          => true,
+                'update_post_term_cache' => false,
+            ]);
 
-            $all = [];
-            $output = '';
-            while ($the_query->have_posts()) : $the_query->the_post();
-                $posts[] = [
-                    'title' => get_the_title(),
+            $grouped = [];
+            while ($archive_query->have_posts()) : $archive_query->the_post();
+                $item_id   = get_the_ID();
+                $year      = get_the_time('Y');
+                $month_num = (int) get_the_time('n');
+                $grouped[$year][$month_num][] = [
+                    'title'     => get_the_title(),
                     'permalink' => get_permalink(),
-                    'time' => get_the_time('Y-m-d'),
-                    'year' => get_the_time('Y'),
-                    'mon' => get_the_time('n'),
-                    'readtime' => '<span class="middotDivider"></span>' . coffin_get_post_read_time_text(get_the_ID()),
+                    'time'      => get_the_time('Y-m-d'),
+                    'readtime'  => coffin_get_post_read_time_text($item_id),
                 ];
             endwhile;
             wp_reset_postdata();
-            // group post by year
-            foreach ($posts as $key => $val) {
-                $all[$val['year']][$val['mon']][] = $val;
-            }
 
-            // list years
-
-            $years = array_keys($all);
-            // echo '<nav class="year-nav">';
-            // foreach ($years as $year) {
-            //     echo '<span class="year-item">' . $year . '</span>';
-            // }
-            // echo '</nav>';
-
-            // list posts
-            foreach ($all as $year => $months) {
-                echo '<div class="year-wrapper" id="year-' . $year . '">';
-                echo '<h2 class="year-title">' . $year . '</h2>';
-                foreach ($months as $mon => $posts) {
-                    echo '<h3 class="month-title">' . $mon . ' 月</h3>';
-                    echo '<ul class="month-posts">';
-                    foreach ($posts as $post) {
-                        echo '<li class="month-post"><a href="' . $post['permalink'] . '" class="post-title">' . $post['title'] . '</a><span class="post-time">' . $post['time'] . $post['readtime'] . '</span></li>';
+            if (!empty($grouped)) {
+                foreach ($grouped as $year => $months) {
+                    echo '<section class="year-wrapper" id="year-' . esc_attr($year) . '">';
+                    echo '<h2 class="year-title">' . esc_html($year) . '</h2>';
+                    foreach ($months as $month_num => $month_posts) {
+                        $month_label = date_i18n('F', mktime(0, 0, 0, $month_num, 1));
+                        echo '<h3 class="month-title">' . esc_html($month_label) . '</h3>';
+                        echo '<ul class="month-posts">';
+                        foreach ($month_posts as $archive_item) {
+                            echo '<li class="month-post">'
+                                . '<a href="' . esc_url($archive_item['permalink']) . '" class="post-title">' . esc_html($archive_item['title']) . '</a>'
+                                . '<span class="post-time">' . esc_html($archive_item['time']) . '<span class="middotDivider"></span>' . esc_html($archive_item['readtime']) . '</span>'
+                                . '</li>';
+                        }
+                        echo '</ul>';
                     }
-                    echo '</ul>';
+                    echo '</section>';
                 }
-                echo '</div>';
+            } else {
+                echo '<div class="cEmptyState"><p>' . esc_html__('No posts found.', 'Coffin') . '</p></div>';
             }
-
             ?>
         </div>
     </div>
-</div>
+</main>
 <?php get_footer(); ?>

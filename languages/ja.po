@@ -2,9 +2,9 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Coffin 2.2.0\n"
+"Project-Id-Version: Coffin 2.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/Coffin\n"
-"POT-Creation-Date: 2025-08-08T15:28:48+00:00\n"
+"POT-Creation-Date: 2026-12-12T04:35:35+00:00\n"
 "PO-Revision-Date: 2025-08-09 13:34+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.6\n"
 "X-Domain: Coffin\n"
 
@@ -27,7 +28,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css
-msgid "theme 2017"
+msgid "Minimalist editorial WordPress theme."
 msgstr ""
 
 #. Author of the theme
@@ -40,35 +41,117 @@ msgstr ""
 msgid "https://github.com/bigfa"
 msgstr ""
 
-#: comments.php:25
+#: 404.php:5
+msgid "The page you are looking for could not be found."
+msgstr "お探しのページは見つかりませんでした。"
+
+#: 404.php:6
+msgid "Back to Home"
+msgstr "ホームへ戻る"
+
+#: archive.php:22 author.php:29 category.php:28 index.php:15 tag.php:22
+#: tpl/template-archive.php:59
+msgid "No posts found."
+msgstr "記事が見つかりません。"
+
+#: comments.php:11
+#, php-format
+msgid "%s Comment"
+msgid_plural "%s Comments"
+msgstr[0] "%s 件のコメント"
+
+#: comments.php:15
+msgid "Comments"
+msgstr "コメント"
+
+#: comments.php:35
 msgid "This post has no comment yet"
 msgstr "この投稿にはまだコメントがありません"
 
-#: functions.php:155
+#: footer.php:14 inc/setting.php:163
+msgid "Back to top"
+msgstr "トップに戻る"
+
+#: functions.php:136
+#, fuzzy
+msgid "No links yet"
+msgstr "まだ表示されていません"
+
+#: functions.php:216
 msgid "No views yet"
 msgstr "まだ表示されていません"
 
-#: functions.php:157
+#: functions.php:218
 msgid "1 view"
 msgstr "1 回表示"
 
-#: functions.php:159
+#: functions.php:220
+#, php-format
 msgid "%d views"
 msgstr "%d 回表示"
 
-#: functions.php:190
+#: functions.php:277
 msgid "1 min read"
 msgstr "1 分で読めます"
 
-#: functions.php:192
+#: functions.php:279
+#, php-format
 msgid "%d min read"
 msgstr "%d 分で読めます"
 
-#: inc/base.php:21
+#: header.php:52 header.php:109 inc/base.php:51
 msgid "Primary Menu"
 msgstr "プライマリーメニュー"
 
-#: inc/base.php:115
+#: header.php:69
+msgid "Open search"
+msgstr "検索を開く"
+
+#: header.php:75
+msgid "Toggle menu"
+msgstr "メニューを切り替え"
+
+#: header.php:87
+msgid "Mobile Menu"
+msgstr "モバイルメニュー"
+
+#: header.php:96
+msgid "Close menu"
+msgstr "メニューを閉じる"
+
+#: header.php:123
+msgid "Appearance"
+msgstr "外観"
+
+#: header.php:124
+msgid "Theme mode"
+msgstr "テーマモード"
+
+#: header.php:125 inc/base.php:395
+msgid "Light theme"
+msgstr "ライトテーマ"
+
+#: header.php:130
+msgid "Light"
+msgstr "ライト"
+
+#: header.php:132 inc/base.php:394
+msgid "Dark theme"
+msgstr "ダークテーマ"
+
+#: header.php:136
+msgid "Dark"
+msgstr "ダーク"
+
+#: header.php:138 inc/base.php:396
+msgid "System theme"
+msgstr "システム設定"
+
+#: header.php:143
+msgid "Auto"
+msgstr "自動"
+
+#: inc/base.php:113
 msgid "Cover"
 msgstr "カバー"
 
@@ -76,179 +159,211 @@ msgstr "カバー"
 msgid "Upload"
 msgstr "アップロード"
 
-#: inc/base.php:118
+#: inc/base.php:119
 msgid "Category cover url."
 msgstr "カテゴリカバーのURL"
 
-#: inc/base.php:163 inc/setting.php:432
+#: inc/base.php:226 inc/setting.php:234
 msgid "Table of content"
 msgstr "目次"
 
-#: inc/base.php:186
+#: inc/base.php:253
 msgid "author"
 msgstr "著者"
 
-#: inc/base.php:186
+#: inc/base.php:255
 msgid "published on"
 msgstr "公開日"
 
-#: inc/base.php:223 inc/base.php:225
-msgid "Homepage Top"
-msgstr "ホームページ上部"
-
-#: inc/base.php:233 inc/base.php:235
-msgid "Homepage Bottom"
-msgstr "ホームページ下部"
-
-#: inc/base.php:243 inc/base.php:245
-msgid "Single Page Bottom"
-msgstr "シングルページ下部"
-
-#: inc/base.php:286 inc/setting.php:47
+#: inc/base.php:343 inc/setting.php:457 inc/setting.php:473
 msgid "Setting saved success!"
 msgstr "設定が保存されました"
 
-#: inc/base.php:287 inc/setting.php:48
+#: inc/base.php:344 inc/setting.php:474
+msgid "Failed to save settings. Please try again."
+msgstr "設定の保存に失敗しました。もう一度お試しください。"
+
+#: inc/base.php:345 inc/setting.php:475
 msgid "Upload Image"
 msgstr "画像をアップロード"
 
-#: inc/base.php:288
+#: inc/base.php:346
 msgid "Set Category Image"
 msgstr "カテゴリ画像を設定"
 
-#: inc/comment.php:85
+#: inc/base.php:387
+msgid "Comment submitted successfully!"
+msgstr ""
+
+#: inc/base.php:388
+msgid "Just now"
+msgstr ""
+
+#: inc/base.php:389
+msgid "Link copied to clipboard!"
+msgstr ""
+
+#: inc/base.php:390
+msgid "Failed to copy link."
+msgstr "リンクのコピーに失敗しました。"
+
+#: inc/base.php:391
+msgid "Thanks for your like!"
+msgstr ""
+
+#: inc/base.php:392 inc/comment.php:290
+msgid "You have already liked this post."
+msgstr "この記事にはすでにいいねしています。"
+
+#: inc/base.php:393
+msgid "Request failed, please try again."
+msgstr "リクエストに失敗しました。もう一度お試しください。"
+
+#: inc/comment.php:65
 msgid "Author"
 msgstr "著者"
 
-#: inc/comment.php:143 inc/comment.php:162 inc/comment.php:192
-#: inc/comment.php:205 inc/comment.php:231 inc/setting.php:28
+#: inc/comment.php:70
+msgid "Friend of author"
+msgstr "著者のフレンド"
+
+#: inc/comment.php:206 inc/comment.php:231 inc/comment.php:269
+#: inc/comment.php:300 inc/comment.php:327
 msgid "Success"
 msgstr "成功"
 
-#: inc/comment.php:273 single.php:10 template-part/post/content.php:15
-#: template-part/single-related.php:44
+#: inc/comment.php:219
+msgid "Term not found."
+msgstr "カテゴリーまたはタグが見つかりません。"
+
+#: inc/comment.php:257 inc/comment.php:282
+msgid "Post not found."
+msgstr "記事が見つかりません。"
+
+#: inc/comment.php:313
+msgid "Failed to submit comment."
+msgstr "コメントの送信に失敗しました。"
+
+#: inc/comment.php:375
+msgid "Reply"
+msgstr "返信"
+
+#: inc/comment.php:384 single.php:11 template-part/post/content.php:21
+#: template-part/single-related.php:58
 msgid " ago"
 msgstr "前"
 
-#: inc/setting.php:56 inc/setting.php:62
-msgid "Theme Setting"
-msgstr "テーマ設定"
+#: inc/comment.php:390
+msgid "Your comment is awaiting moderation."
+msgstr "コメントは承認待ちです。"
 
-#: inc/setting.php:63 inc/setting.php:86
-msgid "Documentation"
-msgstr "ドキュメンテーション"
-
-#: inc/setting.php:113
-msgid "Save"
-msgstr "保存"
-
-#: inc/setting.php:202
+#: inc/setting.php:27
 msgid "Basic Setting"
 msgstr "基本設定"
 
-#: inc/setting.php:207
+#: inc/setting.php:32
 msgid "Feature Setting"
 msgstr "機能設定"
 
-#: inc/setting.php:213
-msgid "Singluar Setting"
-msgstr "単数設定"
+#: inc/setting.php:37
+msgid "Singular Setting"
+msgstr "投稿ページ設定"
 
-#: inc/setting.php:218
+#: inc/setting.php:42
 msgid "SNS Setting"
 msgstr "SNS設定"
 
-#: inc/setting.php:223
+#: inc/setting.php:47
 msgid "Custom Setting"
 msgstr "カスタム設定"
 
-#: inc/setting.php:234
+#: inc/setting.php:58
 msgid "Description"
 msgstr "説明"
 
-#: inc/setting.php:235
+#: inc/setting.php:59
 msgid "Site description"
 msgstr "サイトの説明"
 
-#: inc/setting.php:240
+#: inc/setting.php:65
 msgid "Headcode"
 msgstr "ヘッドコード"
 
-#: inc/setting.php:241
+#: inc/setting.php:66
 msgid ""
 "You can add content to the head tag, such as site verification tags, and so "
 "on."
 msgstr "ヘッドタグにサイトの検証タグなどのコンテンツを追加できます。"
 
-#: inc/setting.php:246
+#: inc/setting.php:72
 msgid "Logo"
 msgstr "ロゴ"
 
-#: inc/setting.php:247
+#: inc/setting.php:73
 msgid "Logo address."
 msgstr "ロゴのURL"
 
-#: inc/setting.php:252
+#: inc/setting.php:79
 msgid "Og default thumb"
 msgstr "OGデフォルトサムネイル"
 
-#: inc/setting.php:253
+#: inc/setting.php:80
 msgid "Og meta default thumb address."
 msgstr "OGメタデフォルトサムネイルのURL"
 
-#: inc/setting.php:258
+#: inc/setting.php:86
 msgid "Favicon"
 msgstr "ファビコン"
 
-#: inc/setting.php:259
+#: inc/setting.php:87
 msgid "Favicon address"
 msgstr "ファビコンのURL"
 
-#: inc/setting.php:264
+#: inc/setting.php:93
 msgid "Title sep"
 msgstr "タイトル区切り"
 
-#: inc/setting.php:265
+#: inc/setting.php:94
 msgid "Default is"
 msgstr "デフォルトは"
 
-#: inc/setting.php:270
+#: inc/setting.php:100
 msgid "Disable block css"
 msgstr "ブロックCSSを無効にする"
 
-#: inc/setting.php:271
+#: inc/setting.php:101
 msgid "Do not load block-style files."
 msgstr "ブロックスタイルファイルを読み込まない。"
 
-#: inc/setting.php:276
+#: inc/setting.php:106
 msgid "Gravatar proxy"
 msgstr "Gravatarプロキシ"
 
-#: inc/setting.php:277
-msgid "Gravatar proxy domain,like <code>cravatar.cn</code>"
-msgstr "Gravatarプロキシのドメイン、例えば<code>cravatar.cn</code>"
+#: inc/setting.php:107
+msgid "Gravatar proxy domain, like <code>cravatar.cn</code>"
+msgstr "Gravatar プロキシドメイン（例：<code>cravatar.cn</code>）"
 
-#: inc/setting.php:282
+#: inc/setting.php:113
 msgid "RSS Tag"
 msgstr "RSSタグ"
 
-#: inc/setting.php:283
+#: inc/setting.php:114
 msgid "You can add tag in rss to verify follow."
 msgstr "フォローを確認するためにRSSにタグを追加できます。"
 
-#: inc/setting.php:294
+#: inc/setting.php:126
 msgid "Update notice"
 msgstr "更新通知"
 
-#: inc/setting.php:295
+#: inc/setting.php:127
 msgid "Get theme update notice."
 msgstr "テーマの更新通知を受け取る。"
 
-#: inc/setting.php:300
+#: inc/setting.php:132
 msgid "Upyun CDN"
 msgstr "Upyun CDN"
 
-#: inc/setting.php:301
+#: inc/setting.php:133
 msgid ""
 "Make sure all images are uploaded to Upyun, otherwise thumbnails may not "
 "display properly."
@@ -256,23 +371,23 @@ msgstr ""
 "すべての画像がUpyunにアップロードされていることを確認してください。そうしない"
 "と、サムネイルが正しく表示されない場合があります。"
 
-#: inc/setting.php:306
+#: inc/setting.php:138
 msgid "Aliyun OSS CDN"
 msgstr "Aliyun OSS CDN"
 
-#: inc/setting.php:307
+#: inc/setting.php:139
 msgid ""
-"Make sure all images are uploaded to Aliyun OSS, otherwise thumbnails may not "
-"display properly."
+"Make sure all images are uploaded to Aliyun OSS, otherwise thumbnails may "
+"not display properly."
 msgstr ""
-"すべての画像がAliyun OSSにアップロードされていることを確認してください。そうし"
-"ないと、サムネイルが正しく表示されない場合があります。"
+"すべての画像がAliyun OSSにアップロードされていることを確認してください。そう"
+"しないと、サムネイルが正しく表示されない場合があります。"
 
-#: inc/setting.php:312
+#: inc/setting.php:144
 msgid "Qiniu OSS CDN"
 msgstr "Qiniu OSS CDN"
 
-#: inc/setting.php:313
+#: inc/setting.php:145
 msgid ""
 "Make sure all images are uploaded to Qiniu OSS, otherwise thumbnails may not "
 "display properly."
@@ -280,257 +395,354 @@ msgstr ""
 "すべての画像がQiniu OSSにアップロードされていることを確認してください。そうし"
 "ないと、サムネイルが正しく表示されない場合があります。"
 
-#: inc/setting.php:318
+#: inc/setting.php:150
 msgid "Dark Mode"
 msgstr "ダークモード"
 
-#: inc/setting.php:319
+#: inc/setting.php:151
 msgid "Enable dark mode"
 msgstr "ダークモードを有効にする"
 
-#: inc/setting.php:324
+#: inc/setting.php:156
 msgid "Default thumbnail"
 msgstr "デフォルトサムネイル"
 
-#: inc/setting.php:325
+#: inc/setting.php:157
 msgid "Default thumbnail address"
 msgstr "デフォルトサムネイルのURL"
 
-#: inc/setting.php:330
-msgid "Back to top"
-msgstr "トップに戻る"
-
-#: inc/setting.php:331
+#: inc/setting.php:164
 msgid "Enable back to top"
 msgstr "トップに戻るを有効にする"
 
-#: inc/setting.php:348
+#: inc/setting.php:169
 msgid "Category info"
 msgstr "カテゴリー情報"
 
-#: inc/setting.php:349
+#: inc/setting.php:170
 msgid "Enable category info in homepage"
 msgstr "ホームページにカテゴリー情報を表示する"
 
-#: inc/setting.php:354
+#: inc/setting.php:175
 msgid "Views info"
 msgstr "ビュー情報"
 
-#: inc/setting.php:355
+#: inc/setting.php:176
 msgid "Enable views info in homepage"
 msgstr "ホームページにビュー情報を表示する"
 
-#: inc/setting.php:360
+#: inc/setting.php:181
 msgid "Reading time"
 msgstr "読書時間"
 
-#: inc/setting.php:361
+#: inc/setting.php:182
 msgid "Show reading time of the post"
 msgstr "投稿の読書時間を表示する"
 
-#: inc/setting.php:396
+#: inc/setting.php:187
+msgid "Exclude status posts"
+msgstr "ステータス投稿を除外"
+
+#: inc/setting.php:188
+msgid "Exclude status post format from homepage."
+msgstr "ホームページからステータス形式の投稿を除外します。"
+
+#: inc/setting.php:198
 msgid "Related posts"
 msgstr "関連記事"
 
-#: inc/setting.php:397
+#: inc/setting.php:199
 msgid "Enable related posts"
 msgstr "関連記事を表示する"
 
-#: inc/setting.php:402
+#: inc/setting.php:204
 msgid "Post like"
 msgstr "投稿にいいね"
 
-#: inc/setting.php:403
+#: inc/setting.php:205
 msgid "Enable post like"
 msgstr "投稿にいいねを有効にする"
 
-#: inc/setting.php:408
+#: inc/setting.php:210
 msgid "Post navigation"
 msgstr "投稿ナビゲーション"
 
-#: inc/setting.php:409
+#: inc/setting.php:211
 msgid "Enable post navigation"
 msgstr "投稿ナビゲーションを有効にする"
 
-#: inc/setting.php:414
+#: inc/setting.php:216
 msgid "Copy link"
 msgstr "リンクをコピー"
 
-#: inc/setting.php:415
+#: inc/setting.php:217
 msgid "Enable copy link"
 msgstr "リンクをコピーを有効にする"
 
-#: inc/setting.php:426
+#: inc/setting.php:222
 msgid "Show parent comment"
 msgstr "親コメントを表示する"
 
-#: inc/setting.php:427
+#: inc/setting.php:223
 msgid "Enable show parent comment"
 msgstr "親コメントを表示するを有効にする"
 
-#: inc/setting.php:433
+#: inc/setting.php:228
+msgid "Comment author badge"
+msgstr "投稿者バッジ"
+
+#: inc/setting.php:229
+msgid "Show author badge on post author comments."
+msgstr "記事の投稿者のコメントにバッジを表示します。"
+
+#: inc/setting.php:235
 msgid "Enable table of content"
 msgstr "目次を表示するを有効にする"
 
-#: inc/setting.php:438
+#: inc/setting.php:240
 msgid "Start heading"
 msgstr "開始見出し"
 
-#: inc/setting.php:439
-msgid "Start heading,default h3"
-msgstr "開始見出し、デフォルトはh3"
+#: inc/setting.php:241
+msgid "Start heading level (1-6), default is 3 (h3)."
+msgstr "開始見出しレベル（1〜6）、デフォルトは 3（h3）。"
 
-#: inc/setting.php:450
+#: inc/setting.php:247
 msgid "Disable comment link"
 msgstr "コメントリンクを無効にする"
 
-#: inc/setting.php:451
+#: inc/setting.php:248
 msgid "Disable comment author url"
 msgstr "コメント著者のURLを無効にする"
 
-#: inc/setting.php:456
+#: inc/setting.php:253
 msgid "No reply text"
 msgstr "返信がない場合のテキスト"
 
-#: inc/setting.php:457
+#: inc/setting.php:254
 msgid "Text display when no comment in current post."
 msgstr "現在の投稿にコメントがない場合に表示するテキスト。"
 
-#: inc/setting.php:462
+#: inc/setting.php:260
 msgid "Friend icon"
 msgstr "友達アイコン"
 
-#: inc/setting.php:463
+#: inc/setting.php:261
 msgid "Show icon when comment author url is in blogroll."
 msgstr "コメント著者のURLがブログロールにある場合にアイコンを表示する。"
 
-#: inc/setting.php:486
+#: inc/setting.php:272
 msgid "SNS Icons"
 msgstr "SNSアイコン"
 
-#: inc/setting.php:487
-msgid ""
-"Show sns icons in footer, if this setting is on, the footer menu won',t be "
-"displayed."
-msgstr ""
-"フッターにSNSアイコンを表示します。この設定がオンの場合、フッターメニューは表"
-"示されません。"
+#: inc/setting.php:273
+msgid "Show SNS icons in the post author card."
+msgstr "記事の著者カードにSNSアイコンを表示します。"
 
-#: inc/setting.php:492
+#: inc/setting.php:278 template-part/sns.php:30
 msgid "Telegram"
 msgstr "Telegram"
 
-#: inc/setting.php:493
+#: inc/setting.php:279
 msgid "Telegram link"
 msgstr "Telegramのリンク"
 
-#: inc/setting.php:498
+#: inc/setting.php:285 template-part/sns.php:23
 msgid "Email"
 msgstr "メール"
 
-#: inc/setting.php:499
+#: inc/setting.php:286
 msgid "Your email address"
 msgstr "あなたのメールアドレス"
 
-#: inc/setting.php:504
+#: inc/setting.php:292 template-part/sns.php:44
 msgid "Instagram"
 msgstr "Instagram"
 
-#: inc/setting.php:505
+#: inc/setting.php:293
 msgid "Instagram link"
 msgstr "Instagramのリンク"
 
-#: inc/setting.php:510
+#: inc/setting.php:299 template-part/sns.php:37
 msgid "Twitter"
 msgstr "Twitter"
 
-#: inc/setting.php:511
+#: inc/setting.php:300
 msgid "Twitter link"
 msgstr "Twitterのリンク"
 
-#: inc/setting.php:516
+#: inc/setting.php:306
+msgid "Twitter Username"
+msgstr "Twitter ユーザー名"
+
+#: inc/setting.php:307
+msgid "Twitter handle for cards, like <code>@username</code>."
+msgstr "Twitterカード用アカウント名（例：<code>@username</code>）。"
+
+#: inc/setting.php:313
 msgid "RSS"
 msgstr "RSS"
 
-#: inc/setting.php:517
+#: inc/setting.php:314
 msgid "RSS link"
 msgstr "RSSのリンク"
 
-#: inc/setting.php:522
+#: inc/setting.php:319 template-part/sns.php:51
 msgid "Github"
 msgstr "Github"
 
-#: inc/setting.php:523
+#: inc/setting.php:320
 msgid "Github link"
 msgstr "Githubのリンク"
 
-#: inc/setting.php:528
+#: inc/setting.php:326 template-part/sns.php:58
 msgid "Discord"
 msgstr "Discord"
 
-#: inc/setting.php:529
+#: inc/setting.php:327
 msgid "Discord link"
 msgstr "Discordのリンク"
 
-#: inc/setting.php:534
+#: inc/setting.php:333 template-part/sns.php:65
 msgid "Mastodon"
 msgstr "Mastodon"
 
-#: inc/setting.php:535
+#: inc/setting.php:334
 msgid "Mastodon link"
 msgstr "Mastodonのリンク"
 
-#: inc/setting.php:540
+#: inc/setting.php:340
 msgid "Custom"
 msgstr "カスタム"
 
-#: inc/setting.php:541
-msgid "Custom sns link,use html."
-msgstr "カスタムSNSリンク、HTMLを使用します。"
+#: inc/setting.php:341
+msgid "Custom sns link, use html."
+msgstr "カスタムSNSリンク（HTML使用可）。"
 
-#: inc/setting.php:551
+#: inc/setting.php:352
 msgid "CSS"
 msgstr "CSS"
 
-#: inc/setting.php:552
+#: inc/setting.php:353
 msgid "Custom CSS"
 msgstr "カスタムCSS"
 
-#: inc/setting.php:557
+#: inc/setting.php:359
 msgid "Javascript"
 msgstr "Javascript"
 
-#: inc/setting.php:558
+#: inc/setting.php:360
 msgid "Custom Javascript"
 msgstr "カスタムJavascript"
 
-#: inc/setting.php:563
+#: inc/setting.php:366
 msgid "Copyright"
 msgstr "著作権"
 
-#: inc/setting.php:564
+#: inc/setting.php:367
 msgid "Custom footer content"
 msgstr "カスタムフッターコンテンツ"
 
-#: search.php:6
+#: inc/setting.php:434
+msgid "Permission denied."
+msgstr "権限がありません。"
+
+#: inc/setting.php:441
+msgid "Security check failed. Please refresh and try again."
+msgstr "セキュリティチェックに失敗しました。ページを再読み込みして再試行してください。"
+
+#: inc/setting.php:448
+msgid "Invalid settings payload."
+msgstr "無効な設定データです。"
+
+#: inc/setting.php:476
+msgid "Set Image"
+msgstr "画像を設定"
+
+#: inc/setting.php:485 inc/setting.php:486 inc/setting.php:503
+msgid "Theme Setting"
+msgstr "テーマ設定"
+
+#: inc/setting.php:504 inc/setting.php:533
+msgid "Documentation"
+msgstr "ドキュメンテーション"
+
+#: inc/setting.php:558
+msgid "Save"
+msgstr "保存"
+
+#: inc/update.php:82
+#, php-format
+msgid ""
+"A new version of Coffin (%1$s) is available (current: %2$s). Please back up "
+"your files before upgrading."
+msgstr "Coffin の最新バージョン（%1$s）が利用可能です（現在：%2$s）。更新前にファイルをバックアップしてください。"
+
+#: inc/update.php:88
+msgid "Confirm upgrade"
+msgstr "更新を確認"
+
+#: inc/update.php:118
+msgid "You do not have permission to update themes."
+msgstr "テーマを更新する権限がありません。"
+
+#: inc/update.php:125
+msgid "Unable to determine latest theme version."
+msgstr "最新バージョンを取得できませんでした。"
+
+#: inc/update.php:156
+msgid "Update Theme"
+msgstr "テーマを更新"
+
+#: search.php:8
+#, php-format
 msgid "Search results for: %s"
 msgstr "検索結果: %s"
 
-#: template-part/post-navigation.php:14
+#: search.php:27
+msgid "No matching posts found. Try a different keyword."
+msgstr "該当する記事が見つかりませんでした。別のキーワードをお試しください。"
+
+#: searchform.php:5
+msgid "Search for:"
+msgstr "検索："
+
+#: searchform.php:14
+msgid "Search..."
+msgstr "検索..."
+
+#: searchform.php:18 searchform.php:19
+msgid "Search"
+msgstr "検索"
+
+#: single.php:35
+msgid "Like this post"
+msgstr "この記事にいいね"
+
+#: single.php:54
+#, fuzzy
+msgid "Copy link."
+msgstr "リンクをコピー"
+
+#: template-part/post-navigation.php:18
 msgid "Post"
 msgstr "投稿"
 
-#: template-part/post-navigation.php:18
+#: template-part/post-navigation.php:25
 msgid "Previous"
 msgstr "前の投稿"
 
-#: template-part/post-navigation.php:34
+#: template-part/post-navigation.php:41
 msgid "Next"
 msgstr "次の投稿"
 
-#: template-part/single-related.php:12
+#: template-part/single-related.php:41
 msgid "Related Posts"
 msgstr "関連記事"
+
+#: template-part/sns.php:13
+msgid "Subscribe to RSS"
+msgstr ""
 
 #. Template Name of the theme
 msgid "Archive"
@@ -543,3 +755,7 @@ msgstr "リンク"
 #. Template Name of the theme
 msgid "Map"
 msgstr "マップ"
+
+#: tpl/template-map.php:18
+msgid "Please install Marker Pro plugin."
+msgstr "Marker Pro プラグインをインストールしてください。"

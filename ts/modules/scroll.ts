@@ -1,24 +1,32 @@
-class coffinScroll {
-    is_single: boolean = false;
+export class CoffinScroll {
+    private ticking = false;
+
     constructor() {
-        //@ts-ignore
-        this.is_single = obvInit.is_single;
+        const backToTop = document.querySelector('.backToTop') as HTMLElement | null;
+        if (!backToTop) return;
 
-        if (document.querySelector('.backToTop')) {
-            const backToTop = document.querySelector('.backToTop') as HTMLElement;
-            window.addEventListener('scroll', () => {
-                const t = window.scrollY || window.pageYOffset;
+        const updateVisibility = () => {
+            this.ticking = false;
+            const offset = window.scrollY || window.pageYOffset;
+            backToTop.classList.toggle('is-active', offset > 240);
+        };
 
-                t > 200
-                    ? backToTop!.classList.add('is-active')
-                    : backToTop!.classList.remove('is-active');
-            });
+        updateVisibility();
 
-            backToTop.addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-        }
+        window.addEventListener(
+            'scroll',
+            () => {
+                if (!this.ticking) {
+                    this.ticking = true;
+                    requestAnimationFrame(updateVisibility);
+                }
+            },
+            { passive: true }
+        );
+
+        backToTop.addEventListener('click', () => {
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        });
     }
 }
-
-new coffinScroll();

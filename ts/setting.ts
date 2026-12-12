@@ -1,84 +1,154 @@
-document.querySelectorAll('.leftpanel li').forEach((element, index) => {
-    element.addEventListener('click', (event) => {
-        document.querySelectorAll('.leftpanel li').forEach((element) => {
-            element.classList.remove('active');
+interface AdminObvInit {
+    nonce: string;
+    ajaxurl: string;
+    success_message: string;
+    error_message: string;
+    upload_title: string;
+    upload_button?: string;
+}
+
+declare const obvInit: AdminObvInit;
+declare const wp: {
+    media: (options: Record<string, unknown>) => {
+        open: () => {
+            on: (event: string, cb: () => void) => void;
+            state: () => {
+                get: (key: string) => {
+                    first: () => { toJSON: () => { url: string } };
+                };
+            };
+        };
+    };
+};
+
+(function () {
+    const tabItems = document.querySelectorAll<HTMLLIElement>('.leftpanel li');
+    const tabPanels = document.querySelectorAll<HTMLElement>('.div-tab');
+
+    tabItems.forEach((item, index) => {
+        item.addEventListener('click', () => {
+            tabItems.forEach((el) => {
+                el.classList.remove('active');
+                el.querySelector('button')?.setAttribute('aria-selected', 'false');
+            });
+            item.classList.add('active');
+            item.querySelector('button')?.setAttribute('aria-selected', 'true');
+
+            tabPanels.forEach((panel) => panel.classList.add('hidden'));
+            tabPanels[index]?.classList.remove('hidden');
         });
-        element.classList.add('active');
-        document.querySelectorAll('.div-tab').forEach((element) => {
-            element.classList.add('hidden');
+    });
+
+    const uploadBtn = document.getElementById('upload-categoryCover');
+    uploadBtn?.addEventListener('click', (event) => {
+        event.preventDefault();
+        const frame = wp
+            .media({
+                title: obvInit.upload_title,
+                multiple: false,
+                button: {
+                    text: obvInit.upload_button || obvInit.upload_title,
+                },
+            })
+            .open();
+
+        frame.on('select', () => {
+            const uploaded = frame.state().get('selection').first();
+            const imageUrl = uploaded.toJSON().url;
+            const input = document.getElementById('_category_cover') as HTMLInputElement | null;
+            if (input) {
+                input.value = imageUrl;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            }
         });
-        document.querySelectorAll('.div-tab')[index].classList.remove('hidden');
     });
-});
 
-document.querySelector('#upload-categoryCover')?.addEventListener('click', (event) => {
-    event.preventDefault();
-    //@ts-ignore
-    const image = wp
-        .media({
-            //@ts-ignore
-            title: obvInit.upload_title,
-            multiple: false,
-            button: {
-                //@ts-ignore
-                text: obvInit.upload_button,
-            },
-        })
-        .open()
-        .on('select', function () {
-            const uploaded_image = image.state().get('selection').first();
-            const image_url = uploaded_image.toJSON().url;
-            document.querySelector('#_category_cover')?.setAttribute('value', image_url);
-        });
-});
+    const showAdminNotice = (message: string, isError = false) => {
+        document.getElementById('coffin-settings_updated')?.remove();
 
-document.querySelector('#pure-save')?.addEventListener('click', (event) => {
-    event.preventDefault();
-    const form = document.querySelector('#pure-form') as HTMLFormElement;
-    // @ts-ignore
-    const formData = new FormData(form);
-    // @ts-ignore
-    const data = new URLSearchParams(formData);
+        const wrapper = document.createElement('div');
+        wrapper.id = 'coffin-settings_updated';
+        wrapper.className = `notice ${isError ? 'notice-error' : 'notice-success'} is-dismissible`;
 
-    // const emailElement = document.querySelector('#pure-setting-email');
-    // const email = emailElement?.getAttribute('value');
-    // if (email && !isEmailValid(email)) {
-    //     return alert('Email is not valid');
-    // }
+        const p = document.createElement('p');
+        const strong = document.createElement('strong');
+        strong.textContent = message;
+        p.appendChild(strong);
 
-    //@ts-ignore
-    jQuery.ajax({
-        //@ts-ignore
-        url: obvInit.ajaxurl,
-        data: data + '&action=coffin_setting',
-        type: 'POST',
-        success: function () {
-            //@ts-ignore
-            const html = `<div id="coffin-settings_updated" class="notice notice-success settings-error is-dismissible"><p><strong>${obvInit.success_message}</strong></p><button type="button" class="notice-dismiss"></button></div>`;
-            //@ts-ignore
-            jQuery('.pure-wrap').before(html);
-            window.scrollTo(0, 0);
-        },
-    });
-});
-+(function ($) {
-    $(document).on('click', '#coffin-settings_updated .notice-dismiss', function () {
-        $('#coffin-settings_updated').remove();
-    });
-    let $switch = $('.pure-setting-switch');
-    $switch.click(function () {
-        var $this = $(this),
-            $input = $('#' + $this.attr('data-id'));
+        const dismiss = document.createElement('button');
+        dismiss.type = 'button';
+        dismiss.className = 'notice-dismiss';
+        dismiss.addEventListener('click', () => wrapper.remove());
 
-        if (!$this.hasClass('active')) {
-            $this.addClass('active');
-            $input.val(1);
-        } else {
-            $this.removeClass('active');
-            $input.val(0);
+        wrapper.appendChild(p);
+        wrapper.appendChild(dismiss);
+
+        const pureWrap = document.querySelector('.pure-wrap');
+        pureWrap?.parentNode?.insertBefore(wrapper, pureWrap);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const form = document.getElementById('pure-form') as HTMLFormElement | null;
+    const saveBtn = document.getElementById('pure-save') as HTMLButtonElement | null;
+    let saving = false;
+
+    form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (saving) return;
+
+        saving = true;
+        if (saveBtn) saveBtn.disabled = true;
+
+        const formData = new FormData(form);
+        formData.set('action', 'coffin_setting');
+        if (obvInit.nonce) {
+            formData.set('_wpnonce', obvInit.nonce);
         }
 
-        $input.change();
+        const body = new URLSearchParams();
+        formData.forEach((value, key) => {
+            body.append(key, String(value));
+        });
+
+        fetch(obvInit.ajaxurl, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+            },
+            body: body.toString(),
+        })
+            .then((response) => response.json())
+            .then((data: { code?: number; message?: string }) => {
+                saving = false;
+                if (saveBtn) saveBtn.disabled = false;
+
+                if (data && data.code === 200) {
+                    showAdminNotice(data.message || obvInit.success_message, false);
+                } else {
+                    showAdminNotice((data && data.message) || obvInit.error_message, true);
+                }
+            })
+            .catch(() => {
+                saving = false;
+                if (saveBtn) saveBtn.disabled = false;
+                showAdminNotice(obvInit.error_message, true);
+            });
     });
-    //@ts-ignore
-})(jQuery);
+
+    document.querySelectorAll<HTMLButtonElement>('.pure-setting-switch').forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            const targetId = toggle.getAttribute('data-id');
+            const input = targetId ? (document.getElementById(targetId) as HTMLInputElement | null) : null;
+            const willBeActive = !toggle.classList.contains('active');
+
+            toggle.classList.toggle('active', willBeActive);
+            toggle.setAttribute('aria-checked', willBeActive ? 'true' : 'false');
+
+            if (input) {
+                input.value = willBeActive ? '1' : '0';
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        });
+    });
+})();

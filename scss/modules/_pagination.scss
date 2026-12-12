@@ -1,130 +1,243 @@
 .nav-links {
     display: flex;
     justify-content: center;
-    background-color: var(--coffin-background-white);
-    padding: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 0;
 }
 
 .pagination {
-    padding-top: 50px;
-    padding-bottom: 50px;
+    padding-top: 24px;
+    padding-bottom: 48px;
 
-    @media (max-width: 600px) {
-        text-align: center;
+    @media (max-width: 640px) {
+        padding-bottom: 32px;
+    }
+
+    .nav-links {
+        background-color: transparent;
+        padding: 8px 0;
     }
 
     .page-numbers {
-        background-color: var(--coffin-background-gray);
-        color: var(--coffin-text-gray);
-        padding: 3px 12px;
-        border-radius: 3px;
-        margin-left: 8px;
-        margin-right: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 38px;
+        height: 38px;
+        padding: 0 12px;
+        background-color: var(--coffin-background-white);
+        border: 1px solid var(--coffin-border-color-light);
+        color: var(--coffin-text-light);
+        border-radius: var(--coffin-radius-sm);
         font-size: 14px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
 
         &.current,
         &:hover {
-            background-color: var(--coffin-hover-color);
-            color: var(--coffin-background-white);
+            background-color: var(--coffin-main-color);
+            border-color: var(--coffin-main-color);
+            color: #fff;
+        }
+
+        &:active {
+            transform: scale(0.95);
         }
 
         &.dots {
+            background-color: transparent;
+            border-color: transparent;
+            color: var(--coffin-text-gray);
+
             &:hover {
-                background-color: var(--coffin-background-gray);
+                background-color: transparent;
+                border-color: transparent;
                 color: var(--coffin-text-gray);
             }
         }
 
         &.current,
         &.dots {
-            cursor: not-allowed;
+            cursor: default;
+        }
+    }
+}
+
+/* Multi-page post pagination (wp_link_pages) */
+.post-pages-nav {
+    margin: 12px 0 8px;
+}
+
+.nav-links__comment {
+    padding: 16px 0;
+
+    .post-page-numbers,
+    > a,
+    > span:not(.screen-reader-text) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        height: 36px;
+        padding: 0 12px;
+        border-radius: var(--coffin-radius-sm);
+        background-color: var(--coffin-surface-subtle);
+        border: 1px solid var(--coffin-border-color-light);
+        color: var(--coffin-text-light);
+        font-size: 14px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        text-decoration: none;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+
+        &:hover {
+            background-color: var(--coffin-accent-soft);
+            border-color: var(--coffin-accent-ring);
+            color: var(--coffin-hover-color);
+        }
+
+        &:active {
+            transform: scale(0.95);
+        }
+
+        &.current {
+            background-color: var(--coffin-main-color);
+            border-color: var(--coffin-main-color);
+            color: #fff;
+            cursor: default;
         }
     }
 }
 
 .post-navigation {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+
+    @media (max-width: 680px) {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
 
     .nav-previous,
     .nav-next {
-        width: 49%;
-        box-sizing: border-box;
-        border-radius: 10px;
+        display: flex;
+    }
 
-        a {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .cover {
-            border-radius: 8px;
-            height: 170px;
-            object-fit: cover;
-        }
-
+    .nav-next {
         text-align: right;
-        background-origin: border-box;
-        background-clip: padding-box, border-box;
-        border: 1px solid transparent;
 
-        .cover--link {
-            position: relative;
+        &:only-child {
+            grid-column: 2;
+
+            @media (max-width: 680px) {
+                grid-column: 1;
+            }
+        }
+
+        @media (max-width: 680px) {
+            text-align: left;
         }
     }
 
-    .cArticle + & {
-        margin-top: 10px;
-    }
+    .nav-card {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 16px;
+        border-radius: var(--coffin-radius-md);
+        background-color: var(--coffin-surface-subtle);
+        border: 1px solid var(--coffin-border-color-light);
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.24s var(--coffin-ease-fluid),
+            box-shadow 0.24s ease;
 
-    .nav-previous {
-        text-align: left;
+        @media (hover: hover) {
+            &:hover {
+                background-color: var(--coffin-background-surface);
+                border-color: var(--coffin-border-color);
+                transform: translateY(-2px);
+                box-shadow: var(--coffin-shadow-sm);
+
+                .post-title {
+                    color: var(--coffin-hover-color);
+                }
+
+                .cover {
+                    transform: scale(1.03);
+                }
+            }
+        }
+
+        &:active {
+            transform: scale(0.99);
+        }
     }
 
     .meta-nav {
-        font-size: 12px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
-        color: var(--coffin-text-gray);
+        color: var(--coffin-text-gray-lightest);
+        margin-bottom: 4px;
     }
 
     .post-title {
-        font-size: 14px;
-        margin-bottom: 10px;
-
-        &:hover {
-            color: var(--coffin-hover-color);
-        }
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--coffin-text-color);
+        transition: color 0.18s ease;
+        margin-bottom: 12px;
     }
 
-    @media (max-width: 720px) {
-        flex-direction: column;
+    .cover--link {
+        margin-top: auto;
+        display: block;
+        border-radius: var(--coffin-radius-sm);
+        overflow: hidden;
+        aspect-ratio: 16 / 7;
+        background-color: var(--coffin-background-gray);
+    }
 
-        .nav-previous,
-        .nav-next {
-            width: 100%;
-            margin-bottom: 10px;
-            text-align: center;
-        }
+    .cover {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.42s var(--coffin-ease-fluid);
     }
 }
 
 .comments-pagination {
-    padding-top: 25px;
-    padding-bottom: 25px;
+    padding-top: 20px;
+    padding-bottom: 20px;
 
     .page-numbers {
-        background: var(--coffin-main-color);
-        border: 1px solid var(--coffin-main-color);
-        border-radius: 3px;
-        color: #fff;
-        margin: 0 5px;
-        font-size: 12px;
-        line-height: 1;
-        padding: 5px 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        height: 34px;
+        background-color: var(--coffin-surface-subtle);
+        border: 1px solid var(--coffin-border-color-light);
+        border-radius: var(--coffin-radius-sm);
+        color: var(--coffin-text-light);
+        font-size: 13px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        padding: 0 10px;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 
+        &.current,
         &:hover {
-            background: var(--coffin-hover-color);
-            border: 1px solid var(--coffin-hover-color);
+            background-color: var(--coffin-main-color);
+            border-color: var(--coffin-main-color);
+            color: #fff;
         }
     }
 }

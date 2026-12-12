@@ -5,17 +5,16 @@ Template Post Type: page
 */
 get_header();
 ?>
-
-
-<main class="layoutSingleColumn layoutSingleColumn--wide">
-    <article class="cArticle" itemscope="itemscope" itemtype="http://schema.org/Article">
+<main class="layoutSingleColumn layoutSingleColumn--wide min-height-100">
+    <article class="cArticle" itemscope="itemscope" itemtype="https://schema.org/Article">
         <?php while (have_posts()) : the_post(); ?>
             <header class="cArticle--header">
-                <h2 class="cArticle--title" itemprop="headline"><?php the_title(); ?></h2>
+                <h1 class="cArticle--title" itemprop="headline"><?php the_title(); ?></h1>
             </header>
-            <?php echo get_link_items(); ?>
+            <div class="cLinks--wrap">
+                <?php echo coffin_get_link_items(); ?>
+            </div>
         <?php endwhile; ?>
     </article>
 </main>
-
 <?php get_footer(); ?>

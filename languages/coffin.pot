@@ -1,17 +1,17 @@
-# Copyright (C) 2025 bigfa
-# This file is distributed under the same license as the Coffin theme.
+# Copyright (C) 2026 bigfa
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Coffin 2.2.1\n"
+"Project-Id-Version: Coffin 2.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/Coffin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-08-09T06:41:10+00:00\n"
+"POT-Creation-Date: 2026-12-12T04:35:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: Coffin\n"
 
 #. Theme Name of the theme
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css
-msgid "theme 2017"
+msgid "Minimalist editorial WordPress theme."
 msgstr ""
 
 #. Author of the theme
@@ -39,520 +39,718 @@ msgstr ""
 msgid "https://github.com/bigfa"
 msgstr ""
 
-#: comments.php:10
+#: 404.php:5
+msgid "The page you are looking for could not be found."
+msgstr ""
+
+#: 404.php:6
+msgid "Back to Home"
+msgstr ""
+
+#: archive.php:22
+#: author.php:29
+#: category.php:28
+#: index.php:15
+#: tag.php:22
+#: tpl/template-archive.php:59
+msgid "No posts found."
+msgstr ""
+
+#: comments.php:11
+#, php-format
 msgid "%s Comment"
 msgid_plural "%s Comments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: comments.php:14
+#: comments.php:15
 msgid "Comments"
 msgstr ""
 
-#: comments.php:32
+#: comments.php:35
 msgid "This post has no comment yet"
 msgstr ""
 
-#: functions.php:100
-msgid "No links yet"
-msgstr ""
-
-#: functions.php:155
-msgid "No views yet"
-msgstr ""
-
-#: functions.php:157
-msgid "1 view"
-msgstr ""
-
-#: functions.php:159
-msgid "%d views"
-msgstr ""
-
-#: functions.php:190
-msgid "1 min read"
-msgstr ""
-
-#: functions.php:192
-msgid "%d min read"
-msgstr ""
-
-#: inc/base.php:21
-msgid "Primary Menu"
-msgstr ""
-
-#: inc/base.php:114
-msgid "Cover"
-msgstr ""
-
-#: inc/base.php:116
-msgid "Upload"
-msgstr ""
-
-#: inc/base.php:117
-msgid "Category cover url."
-msgstr ""
-
-#: inc/base.php:162
-#: inc/setting.php:390
-msgid "Table of content"
-msgstr ""
-
-#: inc/base.php:185
-msgid "author"
-msgstr ""
-
-#: inc/base.php:185
-msgid "published on"
-msgstr ""
-
-#: inc/base.php:251
-#: inc/setting.php:47
-msgid "Setting saved success!"
-msgstr ""
-
-#: inc/base.php:252
-#: inc/setting.php:48
-msgid "Upload Image"
-msgstr ""
-
-#: inc/base.php:253
-msgid "Set Category Image"
-msgstr ""
-
-#: inc/base.php:296
-msgid "Comment submitted successfully!"
-msgstr ""
-
-#: inc/base.php:297
-msgid "Just now"
-msgstr ""
-
-#: inc/base.php:298
-msgid "Link copied to clipboard!"
-msgstr ""
-
-#: inc/base.php:299
-msgid "Thanks for your like!"
-msgstr ""
-
-#: inc/comment.php:85
-msgid "Author"
-msgstr ""
-
-#: inc/comment.php:143
-#: inc/comment.php:162
-#: inc/comment.php:192
-#: inc/comment.php:205
-#: inc/comment.php:231
-#: inc/setting.php:28
-msgid "Success"
-msgstr ""
-
-#: inc/comment.php:273
-#: template-part/post/content.php:15
-#: template-part/single-related.php:44
-msgid " ago"
-msgstr ""
-
-#: inc/setting.php:56
-#: inc/setting.php:62
-msgid "Theme Setting"
-msgstr ""
-
-#: inc/setting.php:63
-#: inc/setting.php:86
-msgid "Documentation"
-msgstr ""
-
-#: inc/setting.php:113
-msgid "Save"
-msgstr ""
-
-#: inc/setting.php:202
-msgid "Basic Setting"
-msgstr ""
-
-#: inc/setting.php:207
-msgid "Feature Setting"
-msgstr ""
-
-#: inc/setting.php:213
-msgid "Singluar Setting"
-msgstr ""
-
-#: inc/setting.php:218
-msgid "SNS Setting"
-msgstr ""
-
-#: inc/setting.php:223
-msgid "Custom Setting"
-msgstr ""
-
-#: inc/setting.php:234
-msgid "Description"
-msgstr ""
-
-#: inc/setting.php:235
-msgid "Site description"
-msgstr ""
-
-#: inc/setting.php:240
-msgid "Headcode"
-msgstr ""
-
-#: inc/setting.php:241
-msgid "You can add content to the head tag, such as site verification tags, and so on."
-msgstr ""
-
-#: inc/setting.php:246
-msgid "Logo"
-msgstr ""
-
-#: inc/setting.php:247
-msgid "Logo address."
-msgstr ""
-
-#: inc/setting.php:252
-msgid "Og default thumb"
-msgstr ""
-
-#: inc/setting.php:253
-msgid "Og meta default thumb address."
-msgstr ""
-
-#: inc/setting.php:258
-msgid "Favicon"
-msgstr ""
-
-#: inc/setting.php:259
-msgid "Favicon address"
-msgstr ""
-
-#: inc/setting.php:264
-msgid "Title sep"
-msgstr ""
-
-#: inc/setting.php:265
-msgid "Default is"
-msgstr ""
-
-#: inc/setting.php:270
-msgid "Disable block css"
-msgstr ""
-
-#: inc/setting.php:271
-msgid "Do not load block-style files."
-msgstr ""
-
-#: inc/setting.php:276
-msgid "Gravatar proxy"
-msgstr ""
-
-#: inc/setting.php:277
-msgid "Gravatar proxy domain,like <code>cravatar.cn</code>"
-msgstr ""
-
-#: inc/setting.php:282
-msgid "RSS Tag"
-msgstr ""
-
-#: inc/setting.php:283
-msgid "You can add tag in rss to verify follow."
-msgstr ""
-
-#: inc/setting.php:294
-msgid "Update notice"
-msgstr ""
-
-#: inc/setting.php:295
-msgid "Get theme update notice."
-msgstr ""
-
-#: inc/setting.php:300
-msgid "Upyun CDN"
-msgstr ""
-
-#: inc/setting.php:301
-msgid "Make sure all images are uploaded to Upyun, otherwise thumbnails may not display properly."
-msgstr ""
-
-#: inc/setting.php:306
-msgid "Aliyun OSS CDN"
-msgstr ""
-
-#: inc/setting.php:307
-msgid "Make sure all images are uploaded to Aliyun OSS, otherwise thumbnails may not display properly."
-msgstr ""
-
-#: inc/setting.php:312
-msgid "Qiniu OSS CDN"
-msgstr ""
-
-#: inc/setting.php:313
-msgid "Make sure all images are uploaded to Qiniu OSS, otherwise thumbnails may not display properly."
-msgstr ""
-
-#: inc/setting.php:318
-msgid "Dark Mode"
-msgstr ""
-
-#: inc/setting.php:319
-msgid "Enable dark mode"
-msgstr ""
-
-#: inc/setting.php:324
-msgid "Default thumbnail"
-msgstr ""
-
-#: inc/setting.php:325
-msgid "Default thumbnail address"
-msgstr ""
-
-#: inc/setting.php:330
+#: footer.php:14
+#: inc/setting.php:163
 msgid "Back to top"
 msgstr ""
 
-#: inc/setting.php:331
+#: functions.php:136
+msgid "No links yet"
+msgstr ""
+
+#: functions.php:216
+msgid "No views yet"
+msgstr ""
+
+#: functions.php:218
+msgid "1 view"
+msgstr ""
+
+#: functions.php:220
+#, php-format
+msgid "%d views"
+msgstr ""
+
+#: functions.php:277
+msgid "1 min read"
+msgstr ""
+
+#: functions.php:279
+#, php-format
+msgid "%d min read"
+msgstr ""
+
+#: header.php:52
+#: header.php:109
+#: inc/base.php:51
+msgid "Primary Menu"
+msgstr ""
+
+#: header.php:69
+msgid "Open search"
+msgstr ""
+
+#: header.php:75
+msgid "Toggle menu"
+msgstr ""
+
+#: header.php:87
+msgid "Mobile Menu"
+msgstr ""
+
+#: header.php:96
+msgid "Close menu"
+msgstr ""
+
+#: header.php:123
+msgid "Appearance"
+msgstr ""
+
+#: header.php:124
+msgid "Theme mode"
+msgstr ""
+
+#: header.php:125
+#: inc/base.php:395
+msgid "Light theme"
+msgstr ""
+
+#: header.php:130
+msgid "Light"
+msgstr ""
+
+#: header.php:132
+#: inc/base.php:394
+msgid "Dark theme"
+msgstr ""
+
+#: header.php:136
+msgid "Dark"
+msgstr ""
+
+#: header.php:138
+#: inc/base.php:396
+msgid "System theme"
+msgstr ""
+
+#: header.php:143
+msgid "Auto"
+msgstr ""
+
+#: inc/base.php:113
+msgid "Cover"
+msgstr ""
+
+#: inc/base.php:117
+msgid "Upload"
+msgstr ""
+
+#: inc/base.php:119
+msgid "Category cover url."
+msgstr ""
+
+#: inc/base.php:226
+#: inc/setting.php:234
+msgid "Table of content"
+msgstr ""
+
+#: inc/base.php:253
+msgid "author"
+msgstr ""
+
+#: inc/base.php:255
+msgid "published on"
+msgstr ""
+
+#: inc/base.php:343
+#: inc/setting.php:457
+#: inc/setting.php:473
+msgid "Setting saved success!"
+msgstr ""
+
+#: inc/base.php:344
+#: inc/setting.php:474
+msgid "Failed to save settings. Please try again."
+msgstr ""
+
+#: inc/base.php:345
+#: inc/setting.php:475
+msgid "Upload Image"
+msgstr ""
+
+#: inc/base.php:346
+msgid "Set Category Image"
+msgstr ""
+
+#: inc/base.php:387
+msgid "Comment submitted successfully!"
+msgstr ""
+
+#: inc/base.php:388
+msgid "Just now"
+msgstr ""
+
+#: inc/base.php:389
+msgid "Link copied to clipboard!"
+msgstr ""
+
+#: inc/base.php:390
+msgid "Failed to copy link."
+msgstr ""
+
+#: inc/base.php:391
+msgid "Thanks for your like!"
+msgstr ""
+
+#: inc/base.php:392
+#: inc/comment.php:290
+msgid "You have already liked this post."
+msgstr ""
+
+#: inc/base.php:393
+msgid "Request failed, please try again."
+msgstr ""
+
+#: inc/comment.php:65
+msgid "Author"
+msgstr ""
+
+#: inc/comment.php:70
+msgid "Friend of author"
+msgstr ""
+
+#: inc/comment.php:206
+#: inc/comment.php:231
+#: inc/comment.php:269
+#: inc/comment.php:300
+#: inc/comment.php:327
+msgid "Success"
+msgstr ""
+
+#: inc/comment.php:219
+msgid "Term not found."
+msgstr ""
+
+#: inc/comment.php:257
+#: inc/comment.php:282
+msgid "Post not found."
+msgstr ""
+
+#: inc/comment.php:313
+msgid "Failed to submit comment."
+msgstr ""
+
+#: inc/comment.php:375
+msgid "Reply"
+msgstr ""
+
+#: inc/comment.php:384
+#: single.php:11
+#: template-part/post/content.php:21
+#: template-part/single-related.php:58
+msgid " ago"
+msgstr ""
+
+#: inc/comment.php:390
+msgid "Your comment is awaiting moderation."
+msgstr ""
+
+#: inc/setting.php:27
+msgid "Basic Setting"
+msgstr ""
+
+#: inc/setting.php:32
+msgid "Feature Setting"
+msgstr ""
+
+#: inc/setting.php:37
+msgid "Singular Setting"
+msgstr ""
+
+#: inc/setting.php:42
+msgid "SNS Setting"
+msgstr ""
+
+#: inc/setting.php:47
+msgid "Custom Setting"
+msgstr ""
+
+#: inc/setting.php:58
+msgid "Description"
+msgstr ""
+
+#: inc/setting.php:59
+msgid "Site description"
+msgstr ""
+
+#: inc/setting.php:65
+msgid "Headcode"
+msgstr ""
+
+#: inc/setting.php:66
+msgid "You can add content to the head tag, such as site verification tags, and so on."
+msgstr ""
+
+#: inc/setting.php:72
+msgid "Logo"
+msgstr ""
+
+#: inc/setting.php:73
+msgid "Logo address."
+msgstr ""
+
+#: inc/setting.php:79
+msgid "Og default thumb"
+msgstr ""
+
+#: inc/setting.php:80
+msgid "Og meta default thumb address."
+msgstr ""
+
+#: inc/setting.php:86
+msgid "Favicon"
+msgstr ""
+
+#: inc/setting.php:87
+msgid "Favicon address"
+msgstr ""
+
+#: inc/setting.php:93
+msgid "Title sep"
+msgstr ""
+
+#: inc/setting.php:94
+msgid "Default is"
+msgstr ""
+
+#: inc/setting.php:100
+msgid "Disable block css"
+msgstr ""
+
+#: inc/setting.php:101
+msgid "Do not load block-style files."
+msgstr ""
+
+#: inc/setting.php:106
+msgid "Gravatar proxy"
+msgstr ""
+
+#: inc/setting.php:107
+msgid "Gravatar proxy domain, like <code>cravatar.cn</code>"
+msgstr ""
+
+#: inc/setting.php:113
+msgid "RSS Tag"
+msgstr ""
+
+#: inc/setting.php:114
+msgid "You can add tag in rss to verify follow."
+msgstr ""
+
+#: inc/setting.php:126
+msgid "Update notice"
+msgstr ""
+
+#: inc/setting.php:127
+msgid "Get theme update notice."
+msgstr ""
+
+#: inc/setting.php:132
+msgid "Upyun CDN"
+msgstr ""
+
+#: inc/setting.php:133
+msgid "Make sure all images are uploaded to Upyun, otherwise thumbnails may not display properly."
+msgstr ""
+
+#: inc/setting.php:138
+msgid "Aliyun OSS CDN"
+msgstr ""
+
+#: inc/setting.php:139
+msgid "Make sure all images are uploaded to Aliyun OSS, otherwise thumbnails may not display properly."
+msgstr ""
+
+#: inc/setting.php:144
+msgid "Qiniu OSS CDN"
+msgstr ""
+
+#: inc/setting.php:145
+msgid "Make sure all images are uploaded to Qiniu OSS, otherwise thumbnails may not display properly."
+msgstr ""
+
+#: inc/setting.php:150
+msgid "Dark Mode"
+msgstr ""
+
+#: inc/setting.php:151
+msgid "Enable dark mode"
+msgstr ""
+
+#: inc/setting.php:156
+msgid "Default thumbnail"
+msgstr ""
+
+#: inc/setting.php:157
+msgid "Default thumbnail address"
+msgstr ""
+
+#: inc/setting.php:164
 msgid "Enable back to top"
 msgstr ""
 
-#: inc/setting.php:336
+#: inc/setting.php:169
 msgid "Category info"
 msgstr ""
 
-#: inc/setting.php:337
+#: inc/setting.php:170
 msgid "Enable category info in homepage"
 msgstr ""
 
-#: inc/setting.php:342
+#: inc/setting.php:175
 msgid "Views info"
 msgstr ""
 
-#: inc/setting.php:343
+#: inc/setting.php:176
 msgid "Enable views info in homepage"
 msgstr ""
 
-#: inc/setting.php:348
+#: inc/setting.php:181
 msgid "Reading time"
 msgstr ""
 
-#: inc/setting.php:349
+#: inc/setting.php:182
 msgid "Show reading time of the post"
 msgstr ""
 
-#: inc/setting.php:360
+#: inc/setting.php:187
+msgid "Exclude status posts"
+msgstr ""
+
+#: inc/setting.php:188
+msgid "Exclude status post format from homepage."
+msgstr ""
+
+#: inc/setting.php:198
 msgid "Related posts"
 msgstr ""
 
-#: inc/setting.php:361
+#: inc/setting.php:199
 msgid "Enable related posts"
 msgstr ""
 
-#: inc/setting.php:366
+#: inc/setting.php:204
 msgid "Post like"
 msgstr ""
 
-#: inc/setting.php:367
+#: inc/setting.php:205
 msgid "Enable post like"
 msgstr ""
 
-#: inc/setting.php:372
+#: inc/setting.php:210
 msgid "Post navigation"
 msgstr ""
 
-#: inc/setting.php:373
+#: inc/setting.php:211
 msgid "Enable post navigation"
 msgstr ""
 
-#: inc/setting.php:378
+#: inc/setting.php:216
 msgid "Copy link"
 msgstr ""
 
-#: inc/setting.php:379
+#: inc/setting.php:217
 msgid "Enable copy link"
 msgstr ""
 
-#: inc/setting.php:384
+#: inc/setting.php:222
 msgid "Show parent comment"
 msgstr ""
 
-#: inc/setting.php:385
+#: inc/setting.php:223
 msgid "Enable show parent comment"
 msgstr ""
 
-#: inc/setting.php:391
+#: inc/setting.php:228
+msgid "Comment author badge"
+msgstr ""
+
+#: inc/setting.php:229
+msgid "Show author badge on post author comments."
+msgstr ""
+
+#: inc/setting.php:235
 msgid "Enable table of content"
 msgstr ""
 
-#: inc/setting.php:396
+#: inc/setting.php:240
 msgid "Start heading"
 msgstr ""
 
-#: inc/setting.php:397
-msgid "Start heading,default h3"
+#: inc/setting.php:241
+msgid "Start heading level (1-6), default is 3 (h3)."
 msgstr ""
 
-#: inc/setting.php:402
+#: inc/setting.php:247
 msgid "Disable comment link"
 msgstr ""
 
-#: inc/setting.php:403
+#: inc/setting.php:248
 msgid "Disable comment author url"
 msgstr ""
 
-#: inc/setting.php:408
+#: inc/setting.php:253
 msgid "No reply text"
 msgstr ""
 
-#: inc/setting.php:409
+#: inc/setting.php:254
 msgid "Text display when no comment in current post."
 msgstr ""
 
-#: inc/setting.php:414
+#: inc/setting.php:260
 msgid "Friend icon"
 msgstr ""
 
-#: inc/setting.php:415
+#: inc/setting.php:261
 msgid "Show icon when comment author url is in blogroll."
 msgstr ""
 
-#: inc/setting.php:438
+#: inc/setting.php:272
 msgid "SNS Icons"
 msgstr ""
 
-#: inc/setting.php:439
-msgid "Show sns icons in footer, if this setting is on, the footer menu won',t be displayed."
+#: inc/setting.php:273
+msgid "Show SNS icons in the post author card."
 msgstr ""
 
-#: inc/setting.php:444
-#: template-part/sns.php:42
+#: inc/setting.php:278
+#: template-part/sns.php:30
 msgid "Telegram"
 msgstr ""
 
-#: inc/setting.php:445
+#: inc/setting.php:279
 msgid "Telegram link"
 msgstr ""
 
-#: inc/setting.php:450
+#: inc/setting.php:285
 #: template-part/sns.php:23
 msgid "Email"
 msgstr ""
 
-#: inc/setting.php:451
+#: inc/setting.php:286
 msgid "Your email address"
 msgstr ""
 
-#: inc/setting.php:456
-#: template-part/sns.php:58
+#: inc/setting.php:292
+#: template-part/sns.php:44
 msgid "Instagram"
 msgstr ""
 
-#: inc/setting.php:457
+#: inc/setting.php:293
 msgid "Instagram link"
 msgstr ""
 
-#: inc/setting.php:462
-#: template-part/sns.php:51
+#: inc/setting.php:299
+#: template-part/sns.php:37
 msgid "Twitter"
 msgstr ""
 
-#: inc/setting.php:463
+#: inc/setting.php:300
 msgid "Twitter link"
 msgstr ""
 
-#: inc/setting.php:468
+#: inc/setting.php:306
+msgid "Twitter Username"
+msgstr ""
+
+#: inc/setting.php:307
+msgid "Twitter handle for cards, like <code>@username</code>."
+msgstr ""
+
+#: inc/setting.php:313
 msgid "RSS"
 msgstr ""
 
-#: inc/setting.php:469
+#: inc/setting.php:314
 msgid "RSS link"
 msgstr ""
 
-#: inc/setting.php:474
-#: template-part/sns.php:65
+#: inc/setting.php:319
+#: template-part/sns.php:51
 msgid "Github"
 msgstr ""
 
-#: inc/setting.php:475
+#: inc/setting.php:320
 msgid "Github link"
 msgstr ""
 
-#: inc/setting.php:480
-#: template-part/sns.php:72
+#: inc/setting.php:326
+#: template-part/sns.php:58
 msgid "Discord"
 msgstr ""
 
-#: inc/setting.php:481
+#: inc/setting.php:327
 msgid "Discord link"
 msgstr ""
 
-#: inc/setting.php:486
-#: template-part/sns.php:79
+#: inc/setting.php:333
+#: template-part/sns.php:65
 msgid "Mastodon"
 msgstr ""
 
-#: inc/setting.php:487
+#: inc/setting.php:334
 msgid "Mastodon link"
 msgstr ""
 
-#: inc/setting.php:492
+#: inc/setting.php:340
 msgid "Custom"
 msgstr ""
 
-#: inc/setting.php:493
-msgid "Custom sns link,use html."
+#: inc/setting.php:341
+msgid "Custom sns link, use html."
 msgstr ""
 
-#: inc/setting.php:503
+#: inc/setting.php:352
 msgid "CSS"
 msgstr ""
 
-#: inc/setting.php:504
+#: inc/setting.php:353
 msgid "Custom CSS"
 msgstr ""
 
-#: inc/setting.php:509
+#: inc/setting.php:359
 msgid "Javascript"
 msgstr ""
 
-#: inc/setting.php:510
+#: inc/setting.php:360
 msgid "Custom Javascript"
 msgstr ""
 
-#: inc/setting.php:515
+#: inc/setting.php:366
 msgid "Copyright"
 msgstr ""
 
-#: inc/setting.php:516
+#: inc/setting.php:367
 msgid "Custom footer content"
 msgstr ""
 
-#: search.php:6
+#: inc/setting.php:434
+msgid "Permission denied."
+msgstr ""
+
+#: inc/setting.php:441
+msgid "Security check failed. Please refresh and try again."
+msgstr ""
+
+#: inc/setting.php:448
+msgid "Invalid settings payload."
+msgstr ""
+
+#: inc/setting.php:476
+msgid "Set Image"
+msgstr ""
+
+#: inc/setting.php:485
+#: inc/setting.php:486
+#: inc/setting.php:503
+msgid "Theme Setting"
+msgstr ""
+
+#: inc/setting.php:504
+#: inc/setting.php:533
+msgid "Documentation"
+msgstr ""
+
+#: inc/setting.php:558
+msgid "Save"
+msgstr ""
+
+#: inc/update.php:82
+#, php-format
+msgid "A new version of Coffin (%1$s) is available (current: %2$s). Please back up your files before upgrading."
+msgstr ""
+
+#: inc/update.php:88
+msgid "Confirm upgrade"
+msgstr ""
+
+#: inc/update.php:118
+msgid "You do not have permission to update themes."
+msgstr ""
+
+#: inc/update.php:125
+msgid "Unable to determine latest theme version."
+msgstr ""
+
+#: inc/update.php:156
+msgid "Update Theme"
+msgstr ""
+
+#: search.php:8
+#, php-format
 msgid "Search results for: %s"
 msgstr ""
 
-#: single.php:10
-msgid "ago"
+#: search.php:27
+msgid "No matching posts found. Try a different keyword."
 msgstr ""
 
-#: single.php:46
+#: searchform.php:5
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php:14
+msgid "Search..."
+msgstr ""
+
+#: searchform.php:18
+#: searchform.php:19
+msgid "Search"
+msgstr ""
+
+#: single.php:35
+msgid "Like this post"
+msgstr ""
+
+#: single.php:54
 msgid "Copy link."
 msgstr ""
 
-#: template-part/post-navigation.php:14
+#: template-part/post-navigation.php:18
 msgid "Post"
 msgstr ""
 
-#: template-part/post-navigation.php:18
+#: template-part/post-navigation.php:25
 msgid "Previous"
 msgstr ""
 
-#: template-part/post-navigation.php:33
+#: template-part/post-navigation.php:41
 msgid "Next"
 msgstr ""
 
-#: template-part/single-related.php:12
+#: template-part/single-related.php:41
 msgid "Related Posts"
 msgstr ""
 
@@ -570,4 +768,8 @@ msgstr ""
 
 #. Template Name of the theme
 msgid "Map"
+msgstr ""
+
+#: tpl/template-map.php:18
+msgid "Please install Marker Pro plugin."
 msgstr ""

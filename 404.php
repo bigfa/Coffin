@@ -1,7 +1,9 @@
 <?php get_header(); ?>
-<div class="layoutSingleColumn--wide">
+<main class="layoutSingleColumn--wide min-height-100">
     <section class="error-404 not-found">
-        404
+        <div class="error-404--code">404</div>
+        <p class="error-404--desc"><?php esc_html_e('The page you are looking for could not be found.', 'Coffin'); ?></p>
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="error-404--btn"><?php esc_html_e('Back to Home', 'Coffin'); ?></a>
     </section>
-</div>
+</main>
 <?php get_footer(); ?>

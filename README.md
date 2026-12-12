@@ -4,6 +4,15 @@
 
 ## ChangeLog
 
+### 2.3.0
+
+- Redesign the header and search, and add a mobile menu with swipe gestures and expandable submenus.
+- Refresh post, archive, search, and comment layouts, and improve switching between light, dark, and system appearance.
+- Improve comment submission, add a setting for the post author badge, and limit repeat likes.
+- Revamp the theme settings and update process, and update the Simplified Chinese and Japanese translations.
+- Remove the legacy optional image zoom feature.
+- Set the minimum requirements to WordPress 6.0 and PHP 7.4.
+
 ### 2.2.2
 
 - style enhancement

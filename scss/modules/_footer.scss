@@ -5,82 +5,170 @@ body.page {
 }
 
 .cFooter {
-    padding-top: 20px;
-    padding-bottom: 20px;
-    font-size: 14px;
+    padding-top: 28px;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    font-size: 13.5px;
     color: var(--coffin-text-gray-lightest);
     text-align: center;
+    border-top: 1px solid var(--coffin-border-color-light);
 
     a {
+        color: var(--coffin-text-gray);
+
         &:hover {
             text-decoration: underline;
-            color: var(--coffin-text-color);
+            color: var(--coffin-hover-color);
         }
     }
 }
 
 .backToTop {
     position: fixed;
-    right: 60px;
-    bottom: 50px;
+    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--coffin-border-color);
+    background-color: var(--coffin-background-white-opacity);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    box-shadow: var(--coffin-shadow-floating);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     cursor: pointer;
-    transform: translate3d(200px, 0, 0);
-    transition: 0.5s;
+    z-index: 150;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 16px, 0) scale(0.92);
+    transition: transform 0.3s var(--coffin-ease-fluid), opacity 0.24s ease, visibility 0.24s ease, border-color 0.18s ease;
+
+    @media (max-width: 768px) {
+        right: 16px;
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        width: 40px;
+        height: 40px;
+    }
 
     .icon {
         fill: var(--coffin-text-gray);
-        width: 18px;
-        height: 18px;
+        width: 15px;
+        height: 15px;
+        transition: fill 0.18s ease;
     }
 
     &.is-active {
-        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        visibility: visible;
+        transform: translate3d(0, 0, 0) scale(1);
     }
 
     &:hover {
+        border-color: var(--coffin-main-color);
+
         .icon {
             fill: var(--coffin-main-color);
         }
     }
+
+    &:active {
+        transform: scale(0.93);
+    }
 }
 
 .cThemeSwitcher {
-    position: fixed;
-    right: 20px;
-    bottom: 50%;
-    display: flex;
-    height: max-content;
-    background-color: var(--coffin-background-white);
-    border-radius: 0 10px 0 10px;
-    width: max-content;
-    padding: 3px;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 0 0 1px var(--coffin-border-color);
-    border-radius: 999rem;
-
-    span {
-        width: 28px;
-        height: 28px;
-        cursor: pointer;
-        border-radius: 100%;
+    &--floating {
+        position: fixed;
+        right: 24px;
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px));
         display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--coffin-text-gray-lightest);
-        margin-bottom: 5px;
+        flex-direction: column;
+        gap: 4px;
+        padding: 4px;
+        background-color: var(--coffin-background-white-opacity);
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border: 1px solid var(--coffin-border-color);
+        box-shadow: var(--coffin-shadow-floating);
+        border-radius: 999rem;
+        z-index: 150;
 
-        &:hover {
-            color: var(--coffin-text-color);
+        @media (max-width: 768px) {
+            display: none;
         }
 
-        &.is-active {
-            color: var(--coffin-text-color);
-            background-color: var(--coffin-background-gray);
-        }
+        button {
+            width: 34px;
+            height: 34px;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--coffin-text-gray-lightest);
+            transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
 
-        &:last-child {
-            margin-bottom: 0;
+            &:hover {
+                color: var(--coffin-text-color);
+            }
+
+            &:active {
+                transform: scale(0.92);
+            }
+
+            &.is-active {
+                color: var(--coffin-text-color);
+                background-color: var(--coffin-background-gray);
+            }
         }
+    }
+
+    &--inline {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        padding: 4px;
+        border-radius: var(--coffin-radius-sm);
+        background-color: var(--coffin-background-gray);
+
+        button {
+            border: 0;
+            background: transparent;
+            border-radius: 6px;
+            padding: 8px 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--coffin-text-gray);
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+
+            &:active {
+                transform: scale(0.97);
+            }
+
+            &.is-active {
+                background-color: var(--coffin-background-white);
+                color: var(--coffin-text-color);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .backToTop,
+    .cThemeSwitcher--floating {
+        background-color: var(--coffin-background-white);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
     }
 }

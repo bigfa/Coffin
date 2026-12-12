@@ -1,20 +1,35 @@
 .cGraph {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--coffin-text-color);
+    word-wrap: break-word;
+
+    @media (max-width: 768px) {
+        font-size: 15.5px;
+        line-height: 1.8;
+    }
+
+    > * + * {
+        margin-top: 0;
+    }
+
     ol,
     ul {
-        margin-bottom: 15px;
-        padding-left: 20px;
+        margin-bottom: 18px;
+        padding-left: 22px;
     }
 
     p {
-        margin-bottom: 15px;
+        margin-bottom: 18px;
     }
 
     blockquote {
-        margin: 0px 0 15px;
-        padding: 20px;
-        background-color: var(--coffin-background-gray-light);
-        border-left: 4px solid var(--coffin-main-color);
-        color: var(--coffin-text-gray);
+        margin: 22px 0;
+        padding: 16px 20px;
+        background-color: var(--coffin-surface-subtle);
+        border-left: 3px solid var(--coffin-main-color);
+        border-radius: 0 var(--coffin-radius-sm) var(--coffin-radius-sm) 0;
+        color: var(--coffin-text-light);
 
         p {
             &:last-child {
@@ -32,137 +47,194 @@
     }
 
     a {
+        color: var(--coffin-hover-color);
         text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+        text-decoration-color: var(--coffin-accent-ring);
+        transition: text-decoration-color 0.18s ease, color 0.18s ease;
+
+        &:hover {
+            text-decoration-color: currentColor;
+        }
 
         .svgIcon {
             margin-right: 4px;
         }
     }
 
-    li {
-        margin-left: 30px;
+    ul > li {
+        position: relative;
+        margin-left: 8px;
         margin-bottom: 8px;
-        padding-top: 2px;
+        padding-left: 18px;
 
-        &:before {
-            content: '•';
-            box-sizing: border-box;
-            font-size: 14px;
-            margin-left: -58px;
-            padding-right: 15px;
-            display: inline-block;
-            text-align: right;
-            width: 58px;
-        }
-    }
-
-    h3 {
-        color: var(--coffin-text-gray-lightest);
-        font-size: 20px;
-    }
-
-    h3,
-    h4 {
-        margin-top: 30px;
-        margin-bottom: 10px;
-    }
-
-    h4 {
-        color: var(--coffin-text-gray);
-        font-size: 18px;
-    }
-
-    hr {
-        margin-top: 52px;
-        margin-bottom: 42px;
-        display: block;
-        border: 0;
-        text-align: center;
-
-        &:before {
-            content: '...';
-            display: inline-block;
-            margin-left: 0.6em;
-            color: var(--coffin-text-gray);
-            position: relative;
-            top: -30px;
-            font-size: 28px;
-            letter-spacing: 0.6em;
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.78em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--coffin-main-color);
         }
     }
 
     ol {
-        counter-reset: a;
+        counter-reset: coffin-list;
 
-        & > li {
+        > li {
+            position: relative;
+            margin-left: 8px;
+            margin-bottom: 8px;
+            padding-left: 24px;
+
             &::before {
-                content: counter(a, decimal) '.';
-                counter-increment: a;
-                padding-right: 12px;
+                content: counter(coffin-list, decimal) '.';
+                counter-increment: coffin-list;
+                position: absolute;
+                left: 0;
+                top: 0;
+                color: var(--coffin-text-gray);
+                font-weight: 600;
+                font-variant-numeric: tabular-nums;
             }
+        }
+    }
+
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        scroll-margin-top: calc(var(--coffin-header-height) + 20px);
+        letter-spacing: -0.015em;
+        line-height: 1.38;
+        font-weight: 700;
+        color: var(--coffin-text-color);
+    }
+
+    h2 {
+        font-size: 23px;
+        margin-top: 38px;
+        margin-bottom: 14px;
+    }
+
+    h3 {
+        font-size: 19px;
+        margin-top: 32px;
+        margin-bottom: 12px;
+    }
+
+    h4 {
+        font-size: 17px;
+        margin-top: 26px;
+        margin-bottom: 10px;
+        color: var(--coffin-text-light);
+    }
+
+    hr {
+        margin: 40px auto;
+        border: 0;
+        text-align: center;
+        height: 24px;
+
+        &::before {
+            content: '···';
+            display: inline-block;
+            color: var(--coffin-text-gray-lightest);
+            font-size: 22px;
+            letter-spacing: 0.6em;
+            padding-left: 0.6em;
+            line-height: 1;
         }
     }
 
     code {
-        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
-        font-size: 14px;
-        background-color: var(--coffin-background-gray-light);
+        font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-size: 0.875em;
+        background-color: var(--coffin-background-gray);
+        color: var(--coffin-text-color);
         padding: 2px 6px;
-        border-radius: 3px;
+        border-radius: 5px;
     }
 
     pre {
-        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
-        font-size: 14px;
-        background-color: var(--coffin-background-gray-light);
-        padding: 20px;
-        border-radius: 3px;
+        font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-size: 13.5px;
+        line-height: 1.65;
+        background-color: var(--coffin-surface-subtle);
+        border: 1px solid var(--coffin-border-color-light);
+        padding: 18px 20px;
+        margin: 20px 0;
+        border-radius: var(--coffin-radius-sm);
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+
+        code {
+            background: transparent;
+            padding: 0;
+            font-size: inherit;
+        }
     }
 
     table {
+        width: fit-content;
+        max-width: 100%;
         border: 1px solid var(--coffin-border-color);
         border-collapse: collapse;
-        margin-bottom: 20px;
-        margin-left: auto;
-        margin-right: auto;
-        font-size: 12px;
+        margin: 24px auto;
+        font-size: 14px;
         color: var(--coffin-text-light);
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: var(--coffin-radius-sm);
 
         thead {
             tr {
-                background-color: #f5f5f5;
+                background-color: var(--coffin-background-gray);
+                color: var(--coffin-text-color);
             }
         }
 
         tr {
-            background-color: #fff;
+            background-color: var(--coffin-background-white);
 
-            &:hover {
-                & > td {
-                    background-color: #f5f5f5;
-                    background-clip: padding-box;
-                }
+            &:hover > td {
+                background-color: var(--coffin-surface-subtle);
             }
         }
 
         td,
         th {
             border-bottom: 1px solid var(--coffin-border-color);
-            border-right: 1px solid var(--coffin-border-color);
-            transition: background-color 0.25s ease;
-            height: 40px;
-            min-width: 0;
-            box-sizing: border-box;
-            text-overflow: ellipsis;
+            border-right: 1px solid var(--coffin-border-color-light);
+            transition: background-color 0.2s ease;
+            min-width: 90px;
             vertical-align: middle;
-            position: relative;
-            margin: 0;
-            padding: 0 10px;
+            padding: 10px 14px;
+            text-align: left;
+
+            &:last-child {
+                border-right: 0;
+            }
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
         }
     }
 
     img {
-        border-radius: 5px;
+        border-radius: var(--coffin-radius-sm);
+        height: auto;
+    }
+
+    iframe,
+    video {
+        max-width: 100%;
+        border-radius: var(--coffin-radius-sm);
     }
 }
